@@ -13,10 +13,14 @@ html,body{margin:0;height:100%;background:#0d1326;overflow:hidden;overscroll-beh
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #wrap{position:relative;width:100%;height:100%}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#more{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);min-height:48px;padding:0 22px;border-radius:24px;display:flex;align-items:center;gap:8px;background:#a8281f;color:#f7eed9;font:700 17px system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+#more small{font-size:14px;font-weight:500;opacity:.85}
+#more[hidden]{display:none}
 </style>
 </head>
 <body>
-<div id="wrap"><canvas id="c" aria-label="Brickfall game"></canvas></div>
+<div id="wrap"><canvas id="c" aria-label="Brickfall game"></canvas>
+<a id="more" href="ante-portas/">Ante Portas <small>strategy game</small></a></div>
 <script>
 (()=>{
 'use strict';
@@ -79,6 +83,7 @@ function genLevel(n){ // procedural for level 11+
 }
 
 /* ---------- state ---------- */
+const moreGames=document.getElementById('more');
 let state='title',level=1,score=0,lives=3,combo=0,bricks=[],balls=[],drops=[],parts=[],floats=[];
 let shake=0,flash=0,stateT=0;
 const paddle={x:W/2,w:72,h:12,y:0,tx:W/2,wideT:0};
@@ -362,6 +367,7 @@ function frame(now){
   const sx=shake?(Math.random()-.5)*shake:0,sy=shake?(Math.random()-.5)*shake:0;
   ctx.setTransform(dpr*scale,0,0,dpr*scale,dpr*(ox+sx*scale),dpr*(oy+sy*scale));
   ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();
+  moreGames.hidden=state!=='title';
   if(state==='title'){drawTitle(time)}
   else{
     drawBG();drawBricks();drawDrops();drawPaddle();drawBalls();drawFX();drawHUD();

@@ -1,0 +1,2 @@
+const E=require('../src/engine.js'),AI=require('../src/ai.js');
+module.exports=function(b,s,m,r){const a=new Int8Array(5),S=AI.singles(b,s,m);let left=E.ords(b,s,m);const c=[];for(const[f,o]of S){const i=s[E.FR[m]+f],hp=s[E.HP+m*9+i];const mine=E.blow(b,s,m,f,0,0),th=E.blow(b,s,1-m,f,0,0);let v=r()*.3;if(o===1&&mine>=th)v+=1+b.units[m][i].chg*.3;if(o===2&&th>mine)v+=1.1;if(o===3&&th>=hp)v+=1.5;if(o>=4&&hp<=2)v+=1.6;c.push([v,f,o]);}c.sort((x,y)=>y[0]-x[0]);for(const[v,f,o]of c){if(!left)break;if(a[f]||o>=4&&a.includes(o))continue;a[f]=o;left--;}return a;}
